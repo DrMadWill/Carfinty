@@ -1,23 +1,30 @@
+using Carfinty.Systems;
+
 namespace Carfinty.Extensions;
 
+// HTML: _Layout — hər səhifədə təkrarlanan header və footer.
 public static class PageLayout
 {
     public static void Header()
     {
         Console.Clear();
-        PageDecorator();
+        Container.Line();
+        Container.Center("CARFINTY");
+        Container.Line();
     }
 
-    
+
     public static void Footer()
     {
-        PageDecorator();
+        Container.Line();
+        Container.Row("User : " + (Session.GetCookie("userName") ?? "guest"));
+        Container.Line();
     }
 
 
     public static void PageDecorator()
     {
-        Console.WriteLine("================================================");
+        Container.Line();
     }
 
 }

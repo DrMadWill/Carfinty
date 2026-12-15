@@ -1,4 +1,5 @@
 using Carfinty.Data;
+using Carfinty.Extensions;
 using Carfinty.Systems;
 
 namespace Carfinty.Controllers;
@@ -8,16 +9,10 @@ public class AccountController(AppDbContext db)
     public void Login()
     {
 
-        Console.WriteLine(" Account Login ");
-        Console.Write(" Please enter email : ");
-        var email = Console.ReadLine()?.Trim();
-        Console.Write(" Please enter password : ");
-        var password = Console.ReadLine();
+        Container.Center("Account Login");
+        var email = Input.Text("Email");
+        var password = Input.Password("Password");
 
-        if (email == "" || password == "")
-        {
-            Console.WriteLine(" Please enter valid email address");
-        }
         var user = db.Users.FirstOrDefault(u => 
                         u.Email.ToLower() == email.ToLower() 
                                                 && u.Password == password);

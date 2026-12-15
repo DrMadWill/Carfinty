@@ -6,27 +6,15 @@ namespace Carfinty.Systems;
 
 public class Routing(AppDbContext db)
 {
-    // shearch
     public void Context()
     {
+        var root = "home";
 
-      
         do
         {
-            Console.Clear();
-            PageLayout.PageDecorator();
-            Console.Write("Link : ");
-            var root = Console.ReadLine()?.Trim();
-            PageLayout.PageDecorator();
-
-            if (root?.ToLowerInvariant() == "end")
+            if (root == "end")
             {
                 return;
-            }
-
-            if (string.IsNullOrEmpty(root))
-            {
-                root = "home";
             }
 
             PageLayout.Header();
@@ -36,25 +24,43 @@ public class Routing(AppDbContext db)
                 case "home/index":
                     Home.Index();
                     break;
-                
+
                 case "account/login":
                     Account.Login();
                     break;
-                
-                
+
+
                 default:
                     Home.NotFound();
                     break;
-                
+
             }
-            
-            
+
+
             PageLayout.Footer();
-            Console.ReadKey();
-            
+            root = Navigation();
+
         } while (true);
-        
-        
+
+
+    }
+
+    // HTML: <a href="home">Home</a> <a href="account/login">Login</a> ...
+    // Seçilən variantın route-unu qaytarır.
+    private string Navigation()
+    {
+        var names = new List<string> { "Home", "Login", "Enter link", "Exit" };
+        var routes = new List<string> { "home", "account/login", "", "end" };
+
+        var index = Select.Show("Go to :", names);
+
+        // "Enter link" — brauzerin ünvan sətri kimi, linki əl ilə yazırıq
+        if (index == 2)
+        {
+            return Input.Text("Link").ToLower();
+        }
+
+        return routes[index];
     }
 
     public HomeController Home { get; private set; } = new HomeController(db);
