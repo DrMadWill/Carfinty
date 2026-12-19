@@ -2,6 +2,7 @@
 
 using Carfinty.Controllers;
 using Carfinty.Data;
+using Carfinty.Extensions;
 using Carfinty.Systems;
 
 Console.WriteLine("Hello, World!");
@@ -10,6 +11,7 @@ var db = new AppDbContext();
 Console.WriteLine("Seeding data...");
 db.Seed();
 Console.WriteLine("Seeding data completed.");
+
 
 
 var routing = new Routing(db);

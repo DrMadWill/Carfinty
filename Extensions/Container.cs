@@ -4,12 +4,12 @@ namespace Carfinty.Extensions;
 // Bütün səhifələr eyni endə görünür.
 public static class Container
 {
-    public const int Width = 48;
+    public const int Width = 70;
 
     // HTML: <hr>
     public static void Line()
     {
-        Console.WriteLine(new string('=', Width));
+        Console.WriteLine(new string('*', Width));
     }
 
     // HTML: <p>text</p>
